@@ -69,4 +69,17 @@ body:
     id: watchouts
     attributes:
       label: Watch-outs
-      description: Optional. One-liners only. Permission, migration, feature flag, API contract, PII.
+      description: Optional. One-liners only. Permission, API contract, PII. Deployment steps go on the parent, under its handovers.
+
+  - type: dropdown
+    id: handover
+    attributes:
+      label: Handover
+      description: Does this Task need a manual step to work on staging or production? Write the step on the parent, not here. QA only reads the parent.
+      options:
+        - Not decided yet
+        - Nothing needed
+        - Written on the parent
+      default: 0
+    validations:
+      required: true

@@ -95,6 +95,45 @@ flowchart LR
 
 Do **not** turn on "auto-close parent when sub-issues complete." That closes the movie when the last scene is edited, not when QA watched it.
 
+## Handovers: the clicks nobody remembered
+
+Some changes need a hand besides the merge. Merged code with a missing setting is a broken feature with green checks.
+
+The **main ticket** (the Feature, or a standalone Bug) has two fields. They live there because QA reads the main ticket, not Tasks and not PRs.
+
+| Handover | What goes in it | Done by | Followed up by |
+|---|---|---|---|
+| **Technical** | Scripts, migrations, environment variables, infrastructure, feature flags | Tech lead or developer | Tech lead |
+| **Operational** | Control Center settings, document registration, service activation, business rules | Operations or Business | **QA** |
+
+Write one block per action:
+
+```markdown
+- Action: Link the new certificate to its service in Control Center → Payments → Services
+  - Who: Ana · When: after deploy
+  - Check: a test doctor issues the certificate and the right service is billed
+  - [ ] Staging
+  - [ ] Production
+```
+
+- **Who** is one person. "Ops" is a department, not a person.
+- **When** is before or after the deploy. Operational actions are normally after. Write before only if production breaks without it.
+- **Check** is something you can see. "Configured" is not a check.
+- **Two boxes**, because doing it on staging does not do it on production.
+- Nothing to do? Write `None`. It means someone thought about it. `Not decided yet` means nobody did.
+- Write each action once, on the main ticket. The Task only answers `Nothing needed` or `Written on the parent`. A Bug that belongs to a Feature says `See parent`. If a release file (`docs/releases/`) has the detail, link it.
+
+**Who does what**
+
+1. **Developer, before the PR to `staging`:** writes every action on the main ticket and adds the `handover` label to it. A step that is only in a Task or a PR does not exist for QA.
+2. **QA, on staging:** the Tester of the ticket aligns the operational actions with Operations, agrees who does them and when, and ticks Staging when the check passes. Then tests the feature.
+3. **QA, before production:** moves the ticket to **Ready to be Merged** only when every "before deploy" action has its Production box ticked, technical ones included. The tech lead ticks the technical ones.
+4. **QA, right after the merge to production:** aligns the operational actions with Operations, runs each check, ticks Production and removes the label. This is the step that must never be skipped.
+
+There is no release manager. The column is the signal: whoever merges `staging` into `main` first checks that the tickets going out are in **Ready to be Merged**. If one is not, ask its Tester.
+
+[Every ticket with a pending handover](https://github.com/issues?q=org%3AE-Konsulta-Medical-Clinic+is%3Aissue+label%3Ahandover) is one list, whether the release has 2 tickets or 40. The release is finished when none of its tickets is there. Not when the deploy is green.
+
 ## Branch names and PR titles
 
 Number is the **Task or Bug this PR closes**. Never the parent Feature number. We already lived through `fix/600-...` closing the wrong thing.
@@ -122,6 +161,7 @@ The reviewer has **20 seconds**. If they need a coffee to parse it, rewrite it.
 - `Part of #<feature>` (omit on a standalone Bug)
 - **What changed:** 3–5 bullets about the diff, not your feelings
 - **How to QA:** paste the Done when / AC this PR actually covers
+- **Handover:** the main ticket lists the steps, or says None
 - **Risk:** PII checkbox + `none | migration | permission | flag`
 
 Staging sign-off of the whole Feature does not belong on a Task PR. That is the parent's job. Your job is "this scene works."
@@ -133,6 +173,7 @@ Blank acceptance criteria is not mysterious and agile. It is a blank check we wi
 - If it is not in the AC checklist, **it will not get built.**
 - Each `Then` is something QA can see or click. "Works well" is not a `Then`.
 - Figma, or the four states (Ideal / Empty / Loading / Error). There is no third option called "the dev will know."
+- If Operations must set something up, say it in **Operational handover**. You often know before the devs do.
 - "Make it nice" is a vibe. It is not a ticket.
 
 Devs and AI will refine messy Features against the codebase. That is not a license to file "as a user I want stuff."

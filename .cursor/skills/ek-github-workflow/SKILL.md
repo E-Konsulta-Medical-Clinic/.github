@@ -100,6 +100,12 @@ So that [the business value]
 - Loading: [spinner, skeleton, disabled control]
 - Error: [where the message goes]
 
+### Operational handover
+[Not decided yet | None | one block per action, see Handovers]
+
+### Technical handover
+[Not decided yet | None | one block per action, see Handovers]
+
 ### Technical sub-issues
 Devs add a Task in each implementing repo and link it as a sub-issue. Do not leave fake `#___` checklists.
 ```
@@ -137,6 +143,12 @@ Should [verb] ...
 [Note if screenshots will be attached.]
 
 ### Additional Context
+
+### Operational handover
+[Not decided yet | None | one block per action, see Handovers]
+
+### Technical handover
+[Not decided yet | None | one block per action, see Handovers]
 ```
 
 Steps are imperative commands. Expected starts with `Should`.
@@ -163,10 +175,53 @@ Steps are imperative commands. Expected starts with `Should`.
 [optional]
 
 ### Watch-outs
-[optional one-liners: permission, migration, flag, contract, PII]
+[optional one-liners: permission, contract, PII]
+
+### Handover
+[Not decided yet | Nothing needed | Written on the parent]
 ```
 
 No architecture novel. If the parent AC is still vague, refine the parent first.
+
+## Handovers
+
+The main ticket (a Feature or a standalone Bug) has both headings. Never omit them. QA reads the main ticket, not Tasks or PRs, and aligns the operational steps with Operations. There is no release manager.
+
+| Heading | Contains |
+|---|---|
+| `### Operational handover` | Control Center settings, document registration, service activation, business rules |
+| `### Technical handover` | Scripts, migrations, environment variables, infrastructure, feature flags |
+
+The body under each heading is exactly one of:
+
+- `Not decided yet`: allowed when the ticket is created. Not allowed once its PR to `staging` is open.
+- `None`: someone checked and there is nothing to do.
+- One block per action:
+
+```markdown
+- Action: [what to do, and where]
+  - Who: [one person] · When: [before deploy | after deploy]
+  - Check: [what you see when it worked]
+  - [ ] Staging
+  - [ ] Production
+```
+
+A Task has only `### Handover` with `Not decided yet`, `Nothing needed` or `Written on the parent`. A Bug that is a sub-issue writes `See parent` under both headings.
+
+Rules:
+- When a Task needs a step, edit the parent and add the block there. Never leave it only in the Task or the PR.
+- Do not guess `None`. Read the diff for new env variables, scripts, migrations, flags, infrastructure, and any record that staff must create or change in Control Center. If unsure, ask.
+- `Who` is a named person. If you do not know who, ask. Do not write a team name.
+- Operational actions are normally `after deploy`: QA aligns them with Operations right after the merge to production. Use `before deploy` only when production breaks without it.
+- If `docs/releases/<issue>-<slug>.md` exists, the technical action links to it instead of repeating it.
+- Any action → label the main ticket: `gh issue edit <n> --repo <repo> --add-label handover`. Remove the label only when every Production box is ticked.
+- Tick a box only when the person confirms the check passed. Never put secret values in a ticket.
+
+Pending handovers across the org:
+
+```bash
+gh search issues --owner E-Konsulta-Medical-Clinic --label handover --limit 200
+```
 
 ## Create on GitHub
 
@@ -242,6 +297,9 @@ Part of #<feature>
 
 ## How to QA
 - [ ]
+
+## Handover
+- [ ] The main ticket (Feature or standalone Bug) lists every technical and operational step, or says None
 
 ## Risk
 - [ ] No new patient data (PII) exposed

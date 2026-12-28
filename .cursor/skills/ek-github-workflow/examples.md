@@ -35,6 +35,20 @@ https://www.figma.com/design/example
 - Loading: Assign to me is disabled until the request finishes
 - Error: toast under the card, card stays in New
 
+### Operational handover
+- Action: Turn on Assign to me for the PCO team in Control Center → Chat Manager → Settings
+  - Who: Ana · When: after deploy
+  - Check: a PCO sees Assign to me on a New test chat
+  - [ ] Staging
+  - [ ] Production
+
+### Technical handover
+- Action: Run `pnpm db:backfill-chat-owner` in epms-api
+  - Who: Luis · When: before deploy
+  - Check: the script reports 0 conversations without an owner field
+  - [ ] Staging
+  - [ ] Production
+
 ### Technical sub-issues
 Devs add a Task in each implementing repo and link it as a sub-issue.
 ```
@@ -82,6 +96,12 @@ Screenshot attached.
 
 ### Additional Context
 Request id on the failed call: `req_example`. No patient name in this ticket.
+
+### Operational handover
+None
+
+### Technical handover
+None
 ```
 
 ## Task
@@ -115,6 +135,9 @@ Control Center form. Messaging consumer.
 
 ### Watch-outs
 Failed sends must not change conversation state.
+
+### Handover
+Written on the parent
 ```
 
 ## PR
@@ -143,6 +166,9 @@ Part of E-Konsulta-Medical-Clinic/epms-control-center-ui#880
   - Given a conversation in an open state
   - When they submit LOST with no lostReason
   - Then the API returns 400 and the state does not change
+
+## Handover
+- [x] The main ticket (Feature or standalone Bug) lists every technical and operational step, or says None
 
 ## Risk
 - [x] No new patient data (PII) exposed

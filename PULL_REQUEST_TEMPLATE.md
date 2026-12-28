@@ -12,6 +12,9 @@ Part of #<feature>
 ## How to QA
 - [ ]
 
+## Handover
+- [ ] The main ticket (Feature or standalone Bug) lists every technical and operational step, or says None
+
 ## Risk
 - [ ] No new patient data (PII) exposed
 - Extra: none | migration | permission | flag

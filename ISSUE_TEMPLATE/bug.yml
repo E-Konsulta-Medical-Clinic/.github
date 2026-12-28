@@ -118,3 +118,37 @@ body:
     attributes:
       label: Additional Context
       description: Optional. Patient IDs, request IDs, links. No passwords. No tokens.
+
+  - type: textarea
+    id: operational_handover
+    attributes:
+      label: Operational handover
+      description: QA aligns these steps with Operations. Control Center settings, document registration, service activation, business rules. Not sure yet? Leave it as is.
+      value: |
+        Not decided yet
+        <!-- Before the PR to staging, replace "Not decided yet" with None, or one block per action:
+        - Action: what to do, and where
+          - Who: one person · When: before deploy | after deploy
+          - Check: what you see when it worked
+          - [ ] Staging
+          - [ ] Production
+        -->
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_handover
+    attributes:
+      label: Technical handover
+      description: Steps for the tech team. Scripts, migrations, environment variables, infrastructure, feature flags. Not sure yet? Leave it as is.
+      value: |
+        Not decided yet
+        <!-- Before the PR to staging, replace "Not decided yet" with None, or one block per action:
+        - Action: what to do, and where
+          - Who: one person · When: before deploy | after deploy
+          - Check: what you see when it worked
+          - [ ] Staging
+          - [ ] Production
+        -->
+    validations:
+      required: true
