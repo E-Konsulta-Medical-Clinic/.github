@@ -60,7 +60,7 @@ The robot knows the difference between a Task, a Bug, and a Feature from the **i
 | Tech Refinement → Next Sprint | Tech lead, when refined and approved |
 | Next Sprint → Todo (This Sprint) | Lead, at sprint planning |
 | Todo → In Progress | The developer picking it up |
-| Staging → Ready to be Merged | QA, after the parent AC passes on staging |
+| Staging → Ready to be Merged | QA, after the parent AC passes on staging and every handover box is ticked, except Production boxes marked after deploy |
 | Staging → Changes Requested | QA, when it fails (comment what broke) |
 | Done → Announced | Sophia |
 | Announced → COMPUTED | Admin, after payout processing |
@@ -128,6 +128,10 @@ Plus the pre-existing tabs: Current Sprint (`sprint:@current`), My items (`assig
 | Sprint | Lead | At sprint planning |
 
 Assignees still work as usual; the Developer/Tester fields exist so payout reports do not depend on guessing from assignee history.
+
+## Before and after a release
+
+The robot moves tickets to **Done** when `staging` merges to `main`. It cannot see whether someone still has to change a setting. The `handover` label shows that: [tickets with a pending handover](https://github.com/issues?q=org%3AE-Konsulta-Medical-Clinic+is%3Aissue+label%3Ahandover). Right after the merge, QA follows that list: aligns the operational steps with Operations, runs the checks and clears it. Steps in [CONTRIBUTING.md](CONTRIBUTING.md#handovers-the-clicks-nobody-remembered).
 
 ## Rules that keep the board honest
 
